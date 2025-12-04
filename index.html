@@ -1,0 +1,726 @@
+<!DOCTYPE html>
+<html lang="ru" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FIG Media | Гарантированные охваты от 100 000 просмотров</title>
+    <meta name="description" content="FIG Media — вирусный контент для вашего бренда. Гарантированные охваты от 100 000 просмотров в Минске.">
+    
+    <!-- Open Graph -->
+    <meta property="og:title" content="FIG Media | Гарантированные охваты">
+    <meta property="og:description" content="Объединяем бюджеты FIG Delivery и вашего бренда для вирусного эффекта">
+    <meta property="og:type" content="website">
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+    
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script defer src="https://cdn.jsdelivr.net/npm/alpinejs@3.x.x/dist/cdn.min.js"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', '-apple-system', 'BlinkMacSystemFont', 'SF Pro Display', 'system-ui', 'sans-serif'],
+                    },
+                    colors: {
+                        'apple-blue': '#2997FF',
+                        'apple-gray': '#86868b',
+                        'apple-dark': '#1d1d1f',
+                        'bg-black': '#000000',
+                        'card-gray': '#121212',
+                    },
+                    letterSpacing: {
+                        'tightest': '-0.05em',
+                        'tighter': '-0.03em',
+                    },
+                    animation: {
+                        'marquee': 'marquee 30s linear infinite',
+                        'fade-in': 'fadeIn 1s ease-out forwards',
+                        'float': 'float 6s ease-in-out infinite',
+                    },
+                    keyframes: {
+                        marquee: {
+                            '0%': { transform: 'translateX(0%)' },
+                            '100%': { transform: 'translateX(-50%)' },
+                        },
+                        fadeIn: {
+                            '0%': { opacity: '0', transform: 'translateY(20px)' },
+                            '100%': { opacity: '1', transform: 'translateY(0)' },
+                        },
+                        float: {
+                            '0%, 100%': { transform: 'translateY(0px)' },
+                            '50%': { transform: 'translateY(-20px)' },
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        * {
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
+        }
+        
+        body {
+            background-color: #000000;
+            color: #f5f5f7;
+            overflow-x: hidden;
+        }
+        
+        /* Apple Glass Effect */
+        .glass {
+            background: rgba(30, 30, 30, 0.6);
+            backdrop-filter: blur(20px) saturate(180%);
+            -webkit-backdrop-filter: blur(20px) saturate(180%);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+        }
+        
+        .glass-card {
+            background: rgba(21, 21, 22, 0.8);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border-radius: 24px;
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            transition: all 0.4s cubic-bezier(0.25, 1, 0.5, 1);
+            will-change: transform;
+        }
+        
+        .glass-card:hover {
+            transform: translateY(-4px) scale(1.01);
+            border-color: rgba(255, 255, 255, 0.15);
+        }
+        
+        .text-gradient {
+            background: linear-gradient(135deg, #ffffff 0%, #86868b 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        
+        .text-gradient-blue {
+            background: linear-gradient(135deg, #2997FF 0%, #B61AFF 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        
+        /* Scroll Reveal */
+        .reveal {
+            opacity: 0;
+            transform: translateY(40px);
+            transition: all 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+        
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        
+        
+        /* Smooth scrolling */
+        html {
+            scroll-behavior: smooth;
+        }
+        
+        /* Input focus styles */
+        input:focus {
+            outline: none;
+            border-color: #2997FF;
+            background-color: rgba(26, 26, 26, 1);
+        }
+        
+        /* Selection */
+        ::selection {
+            background-color: rgba(41, 151, 255, 0.3);
+            color: #ffffff;
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="fixed top-0 w-full z-50 transition-all duration-300 border-b border-white/5 bg-black/80 backdrop-blur-xl" 
+         x-data="{ scrolled: false }"
+         @scroll.window="scrolled = window.scrollY > 20">
+        <div class="max-w-screen-xl mx-auto px-6 h-14 flex items-center justify-between">
+            <div class="text-lg font-bold tracking-tight text-white">FIG <span class="text-apple-gray font-normal">Media</span></div>
+            <div class="hidden md:flex space-x-8 text-xs font-medium text-apple-gray">
+                <a href="#problem" class="hover:text-white transition-colors duration-200">Как это работает</a>
+                <a href="#vision" class="hover:text-white transition-colors duration-200">О нас</a>
+                <a href="#benefits" class="hover:text-white transition-colors duration-200">Преимущества</a>
+                <a href="#formats" class="hover:text-white transition-colors duration-200">Форматы</a>
+            </div>
+            <a href="https://t.me/FIG_Delivery" target="_blank" rel="noopener noreferrer" class="bg-white text-black px-4 py-1.5 rounded-full text-xs font-semibold hover:bg-gray-200 transition-all duration-200 hover:scale-105">
+                Стать партнером
+            </a>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="relative min-h-screen flex flex-col items-center justify-center pt-20 overflow-hidden">
+        <!-- Background Glow -->
+        <div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[800px] h-[800px] bg-apple-blue/20 rounded-full blur-[120px] opacity-40 animate-pulse"></div>
+        
+        <!-- Hero Content -->
+        <div class="relative z-10 text-center px-4 max-w-6xl mx-auto w-full" 
+             x-data="{ loaded: false }" 
+             x-init="setTimeout(() => loaded = true, 100)">
+            
+            <!-- Main Heading -->
+            <h1 class="text-5xl md:text-7xl lg:text-8xl font-bold tracking-tighter mb-6 leading-[1.05] transition-all duration-1000 delay-100 transform"
+                :class="loaded ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-8'"
+                style="letter-spacing: -0.05em;">
+                Покажем ваш товар сотням тысяч беларусов.
+            </h1>
+            
+            <!-- Subheading -->
+            <p class="text-xl md:text-2xl text-white max-w-3xl mx-auto leading-relaxed transition-all duration-1000 delay-200 transform font-medium"
+               :class="loaded ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-8'"
+               style="line-height: 1.5;">
+                Вы даете товар, мы показываем его сотням тысяч человек.
+            </p>
+            <p class="text-xl md:text-2xl text-white max-w-3xl mx-auto leading-relaxed transition-all duration-1000 delay-300 transform font-medium"
+               :class="loaded ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-8'"
+               style="line-height: 1.5;">
+                И сделаем это нативно, качественно и вирусно.
+            </p>
+        </div>
+    </section>
+
+    <!-- Problem Section -->
+    <section id="problem" class="py-32 bg-black border-t border-white/5">
+        <div class="max-w-7xl mx-auto px-6">
+            <div class="text-center mb-16 reveal">
+                <h2 class="text-4xl md:text-6xl font-bold mb-6 tracking-tight text-white" style="letter-spacing: -0.03em; line-height: 1.05;">
+                    Знакомая ситуация?
+                </h2>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+                <!-- Problem 1 -->
+                <div class="glass-card p-8 flex flex-col reveal">
+                    <div class="w-12 h-12 rounded-full bg-red-500/20 flex items-center justify-center mb-4">
+                        <svg class="w-6 h-6 text-red-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z"></path>
+                        </svg>
+                    </div>
+                    <h3 class="text-xl font-bold mb-3 text-white" style="letter-spacing: -0.02em;">Сложно собрать команду</h3>
+                    <p class="text-apple-gray" style="line-height: 1.5;">
+                        Нужны сценаристы, операторы, монтажеры, актеры. Каждого найти, договориться, заплатить.
+                    </p>
+                </div>
+
+                <!-- Problem 2 -->
+                <div class="glass-card p-8 flex flex-col reveal" style="transition-delay: 100ms">
+                    <div class="w-12 h-12 rounded-full bg-red-500/20 flex items-center justify-center mb-4">
+                        <svg class="w-6 h-6 text-red-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8c-1.657 0-3 .895-3 2s1.343 2 3 2 3 .895 3 2-1.343 2-3 2m0-8c1.11 0 2.08.402 2.599 1M12 8V7m0 1v8m0 0v1m0-1c-1.11 0-2.08-.402-2.599-1M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+                        </svg>
+                    </div>
+                    <h3 class="text-xl font-bold mb-3 text-white" style="letter-spacing: -0.02em;">Очень дорого</h3>
+                    <p class="text-apple-gray" style="line-height: 1.5;">
+                        Контент + реклама + команда. Стоимость одного просмотра высокая.
+                    </p>
+                </div>
+
+                <!-- Problem 3 -->
+                <div class="glass-card p-8 flex flex-col reveal" style="transition-delay: 200ms">
+                    <div class="w-12 h-12 rounded-full bg-red-500/20 flex items-center justify-center mb-4">
+                        <svg class="w-6 h-6 text-red-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+                        </svg>
+                    </div>
+                    <h3 class="text-xl font-bold mb-3 text-white" style="letter-spacing: -0.02em;">Много времени</h3>
+                    <p class="text-apple-gray" style="line-height: 1.5;">
+                        Контроль каждого этапа: сценарий, съемка, монтаж, публикация. Это отнимает недели.
+                    </p>
+                </div>
+
+                <!-- Problem 4 -->
+                <div class="glass-card p-8 flex flex-col reveal" style="transition-delay: 300ms">
+                    <div class="w-12 h-12 rounded-full bg-red-500/20 flex items-center justify-center mb-4">
+                        <svg class="w-6 h-6 text-red-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M18.364 18.364A9 9 0 005.636 5.636m12.728 12.728A9 9 0 015.636 5.636m12.728 12.728L5.636 5.636"></path>
+                </svg>
+                    </div>
+                    <h3 class="text-xl font-bold mb-3 text-white" style="letter-spacing: -0.02em;">Баннеры не работают</h3>
+                    <p class="text-apple-gray" style="line-height: 1.5;">
+                        Прямая реклама раздражает. Нужна нативная, но её сложно сделать качественно.
+                    </p>
+                </div>
+            </div>
+
+            <!-- Solution Hook -->
+            <div class="mt-16 text-center reveal">
+                <div class="glass-card p-10 md:p-16 max-w-4xl mx-auto relative overflow-hidden">
+                    <div class="absolute top-0 right-0 w-64 h-64 bg-apple-blue/10 rounded-full blur-[100px]"></div>
+                    <div class="relative z-10">
+                        <h3 class="text-3xl md:text-4xl font-bold mb-4 text-white" style="letter-spacing: -0.03em; line-height: 1.1;">
+                            Мы берем все хлопоты на себя
+                        </h3>
+                        <p class="text-xl text-apple-gray mb-4" style="line-height: 1.5;">
+                            Создание контента, публикация и закупка рекламных охватов — полностью наша забота.
+                        </p>
+                        <p class="text-lg text-white font-medium" style="line-height: 1.5;">
+                            Вам не нужно собирать команду, контролировать процесс или платить всем отдельно. Вы просто получаете результат.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Who We Are Section -->
+    <section id="vision" class="py-32 bg-black border-t border-white/5">
+        <div class="max-w-7xl mx-auto px-6">
+            <div class="text-center mb-16 reveal">
+                <h2 class="text-4xl md:text-6xl font-bold mb-6 tracking-tight text-white" style="letter-spacing: -0.03em; line-height: 1.05;">
+                    Кто мы
+                </h2>
+                <p class="text-xl text-apple-gray max-w-3xl mx-auto" style="line-height: 1.5;">
+                    FIG Delivery — приложение с 40 000+ товаров. В 2026 активно выходим на рынок и вкладываем большие ресурсы в рекламу.
+                </p>
+            </div>
+            
+            <div class="grid grid-cols-1 md:grid-cols-4 grid-rows-2 gap-6 h-auto md:h-[600px] mb-6">
+                <!-- Main Card - 2x2 -->
+                <div class="glass-card md:col-span-2 md:row-span-2 p-10 flex flex-col justify-center relative group reveal">
+                    <div class="absolute inset-0 bg-gradient-to-br from-apple-blue/20 to-transparent opacity-0 group-hover:opacity-100 transition duration-500 rounded-3xl"></div>
+                    <div class="relative z-10">
+                        <h3 class="text-sm font-semibold text-apple-gray uppercase mb-4 tracking-wider">FIG Media</h3>
+                        <p class="text-3xl md:text-4xl font-bold leading-tight mb-6 text-white" style="letter-spacing: -0.03em; line-height: 1.1;">
+                            Новый отдел для выхода на рынок
+                        </p>
+                        <div class="space-y-4 text-apple-gray text-lg leading-relaxed" style="line-height: 1.5;">
+                            <p>
+                                Для качественного старта мы создали FIG Media — отдел по созданию вирусного контента. Отдел собран из самых талантливых специалистов — они раньше работали над контентом и рекламой крупных брендов.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Stats Card 1 - 1x1 -->
+                <div class="glass-card md:col-span-1 p-8 flex flex-col justify-center items-center text-center reveal" style="transition-delay: 100ms">
+                    <span class="text-5xl font-bold text-apple-blue mb-1" style="letter-spacing: -0.05em;">2026</span>
+                    <span class="text-sm text-apple-gray">Активный выход на рынок</span>
+                </div>
+
+                <!-- Stats Card 2 - 1x1 -->
+                <div class="glass-card md:col-span-1 p-8 flex flex-col justify-center items-center text-center reveal" style="transition-delay: 200ms">
+                    <span class="text-5xl font-bold text-white mb-1" style="letter-spacing: -0.05em;">100K+</span>
+                    <span class="text-sm text-apple-gray">Гарантированные просмотры на каждом видео</span>
+                </div>
+
+                <!-- Active Audience Card - 2x1 -->
+                <div class="glass-card md:col-span-2 p-8 flex flex-col justify-center relative reveal" style="transition-delay: 300ms">
+                    <h3 class="text-2xl font-bold mb-3 text-white" style="letter-spacing: -0.02em;">Активная аудитория</h3>
+                    <p class="text-apple-gray mb-4" style="line-height: 1.5;">
+                        Пользователи TikTok, Instagram, Telegram — молодые, активные, покупающие.
+                    </p>
+                    <div class="flex gap-3">
+                        <span class="px-4 py-2 rounded-full bg-white/10 text-sm font-medium">TikTok</span>
+                        <span class="px-4 py-2 rounded-full bg-white/10 text-sm font-medium">Instagram</span>
+                        <span class="px-4 py-2 rounded-full bg-white/10 text-sm font-medium">Telegram</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Brands Marquee -->
+    <section class="py-12 border-y border-white/5 bg-black overflow-hidden relative">
+        <div class="text-center mb-8">
+            <h2 class="text-3xl md:text-4xl font-bold mb-3 reveal tracking-tight text-white" style="letter-spacing: -0.03em; line-height: 1.05;">Команда профессионалов</h2>
+            <p class="text-base text-apple-gray mb-2 reveal">15+ специалистов: сценаристы, операторы, монтажеры, актеры, маркетологи, дизайнеры.</p>
+            <p class="text-sm text-apple-gray mb-4 reveal">Ранее работали над контентом и рекламой для топовых брендов:</p>
+        </div>
+        <div class="flex whitespace-nowrap overflow-hidden relative">
+            <div class="animate-marquee flex gap-16 items-center">
+                <span class="text-3xl font-bold text-white/30 font-sans">SNICKERS</span>
+                <span class="text-3xl font-bold text-white/30 font-sans">ЯНДЕКС</span>
+                <span class="text-3xl font-bold text-white/30 font-sans">LENOVO</span>
+                <span class="text-3xl font-bold text-white/30 font-sans">BORJOMI</span>
+                <span class="text-3xl font-bold text-white/30 font-sans">NIKE</span>
+                <span class="text-3xl font-bold text-white/30 font-sans">ЯМИГОМ</span>
+                <span class="text-3xl font-bold text-white/30 font-sans">KUFAR</span>
+                <span class="text-3xl font-bold text-white/30 font-sans">ЕВРООПТ</span>
+                <span class="text-3xl font-bold text-white/30 font-sans">LAYS</span>
+                <span class="text-3xl font-bold text-white/30 font-sans">A1</span>
+                <span class="text-3xl font-bold text-white/30 font-sans">VISA</span>
+                <span class="text-3xl font-bold text-white/30 font-sans">МТБАНК</span>
+                <span class="text-3xl font-bold text-white/30 font-sans">SKILLBOX</span>
+                <span class="text-3xl font-bold text-white/30 font-sans">MTS</span>
+                <span class="text-3xl font-bold text-white/30 font-sans">MARK FORMELLE</span>
+                <span class="text-3xl font-bold text-white/30 font-sans">DJI</span>
+                <span class="text-3xl font-bold text-white/30 font-sans">KITKAT</span>
+                <span class="text-3xl font-bold text-white/30 font-sans">TWIX</span>
+                <span class="text-3xl font-bold text-white/30 font-sans">TOPGUN</span>
+            </div>
+            <div class="animate-marquee flex gap-16 items-center" aria-hidden="true">
+                <span class="text-3xl font-bold text-white/30 font-sans">SNICKERS</span>
+                <span class="text-3xl font-bold text-white/30 font-sans">ЯНДЕКС</span>
+                <span class="text-3xl font-bold text-white/30 font-sans">LENOVO</span>
+                <span class="text-3xl font-bold text-white/30 font-sans">BORJOMI</span>
+                <span class="text-3xl font-bold text-white/30 font-sans">NIKE</span>
+                <span class="text-3xl font-bold text-white/30 font-sans">ЯМИГОМ</span>
+                <span class="text-3xl font-bold text-white/30 font-sans">KUFAR</span>
+                <span class="text-3xl font-bold text-white/30 font-sans">ЕВРООПТ</span>
+                <span class="text-3xl font-bold text-white/30 font-sans">LAYS</span>
+                <span class="text-3xl font-bold text-white/30 font-sans">A1</span>
+                <span class="text-3xl font-bold text-white/30 font-sans">VISA</span>
+                <span class="text-3xl font-bold text-white/30 font-sans">МТБАНК</span>
+                <span class="text-3xl font-bold text-white/30 font-sans">SKILLBOX</span>
+                <span class="text-3xl font-bold text-white/30 font-sans">MTS</span>
+                <span class="text-3xl font-bold text-white/30 font-sans">MARK FORMELLE</span>
+                <span class="text-3xl font-bold text-white/30 font-sans">DJI</span>
+                <span class="text-3xl font-bold text-white/30 font-sans">KITKAT</span>
+                <span class="text-3xl font-bold text-white/30 font-sans">TWIX</span>
+                <span class="text-3xl font-bold text-white/30 font-sans">TOPGUN</span>
+            </div>
+        </div>
+        <div class="absolute inset-y-0 left-0 w-32 bg-gradient-to-r from-black to-transparent z-10 pointer-events-none"></div>
+        <div class="absolute inset-y-0 right-0 w-32 bg-gradient-to-l from-black to-transparent z-10 pointer-events-none"></div>
+    </section>
+
+    <!-- What We Offer Section -->
+    <section class="py-32 bg-black border-t border-white/5">
+        <div class="max-w-7xl mx-auto px-6">
+            <div class="text-center mb-16 reveal">
+                <h2 class="text-4xl md:text-6xl font-bold mb-6 tracking-tight text-white" style="letter-spacing: -0.03em; line-height: 1.05;">
+                    Что мы предлагаем
+            </h2>
+                <p class="text-xl text-apple-gray max-w-3xl mx-auto" style="line-height: 1.5;">
+                    Мы делаем контент и охваты. Давайте делать это вместе.
+                </p>
+            </div>
+
+            <div class="max-w-5xl mx-auto">
+                <!-- Main Offer Card -->
+                <div class="glass-card p-10 md:p-16 flex flex-col relative group reveal">
+                    <div class="absolute inset-0 bg-gradient-to-br from-apple-blue/20 to-transparent opacity-0 group-hover:opacity-100 transition duration-500 rounded-3xl"></div>
+                    <div class="relative z-10">
+                        <h3 class="text-sm font-semibold text-apple-gray uppercase mb-4 tracking-wider">Наше предложение</h3>
+                        <p class="text-3xl md:text-5xl font-bold leading-tight mb-6 text-white" style="letter-spacing: -0.03em; line-height: 1.1;">
+                            Партнерство, которое<br>выгодно обеим сторонам
+                        </p>
+                        <div class="space-y-5 text-apple-gray text-lg md:text-xl leading-relaxed mb-8" style="line-height: 1.6;">
+                            <p>
+                                Мы все равно создаем вирусный контент и делаем большие охваты. <span class="text-white font-semibold">Объединяем ваши бюджеты с нашими — умножаем эффективность.</span>
+                            </p>
+                            <p>
+                                Вы получаете гарантированные просмотры по цене <span class="text-white font-semibold">вдвое ниже рыночной.</span> Мы получаем дополнительный бюджет для еще больших охватов.
+                            </p>
+                            <p class="text-xl text-white font-medium pt-2">
+                                Для вас максимально просто: дали товар, заплатили фиксированную сумму, получили гарантированный результат.
+                            </p>
+                        </div>
+                        <div class="pt-6 border-t border-white/10">
+                            <div class="w-full bg-white/10 h-2 rounded-full overflow-hidden mb-3">
+                                <div class="bg-apple-blue h-full w-1/2 transition-all duration-1000"></div>
+                    </div>
+                            <div class="flex justify-between items-center">
+                                <span class="text-apple-gray text-base">Стоимость контакта с вашим брендом</span>
+                                <span class="text-white font-bold text-xl">-50% от рынка</span>
+                        </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Benefits Section -->
+    <section id="benefits" class="py-32 bg-black border-t border-white/5">
+        <div class="max-w-7xl mx-auto px-6">
+            <div class="text-center mb-16 reveal">
+                <h2 class="text-4xl md:text-6xl font-bold mb-6 tracking-tight" style="letter-spacing: -0.03em; line-height: 1.05;">Почему работать с FIG Media выгодно?</h2>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                <!-- Benefit 1 - Все хлопоты на нас (ПЕРВЫМ) -->
+                <div class="glass-card p-8 flex flex-col reveal relative group">
+                    <div class="absolute -top-2 -right-2 w-16 h-16 bg-apple-blue/20 rounded-full blur-xl opacity-50 group-hover:opacity-100 transition-opacity"></div>
+                    <div class="w-12 h-12 rounded-full bg-apple-blue/30 flex items-center justify-center mb-4 relative z-10">
+                        <svg class="w-6 h-6 text-apple-blue" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2m-6 9l2 2 4-4"></path>
+                        </svg>
+                    </div>
+                    <h3 class="text-xl font-bold mb-3 text-white" style="letter-spacing: -0.02em;">Все хлопоты на нас</h3>
+                    <p class="text-apple-gray" style="line-height: 1.5;">
+                        Не нужно собирать команду, контролировать процесс или платить всем отдельно. <span class="text-white font-medium">Контент, публикация и реклама — наша забота.</span>
+                    </p>
+                </div>
+
+                <!-- Benefit 2 - Гарантированные охваты -->
+                <div class="glass-card p-8 flex flex-col reveal" style="transition-delay: 100ms">
+                    <div class="w-12 h-12 rounded-full bg-apple-blue/20 flex items-center justify-center mb-4">
+                        <svg class="w-6 h-6 text-apple-blue" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z"></path>
+                        </svg>
+                    </div>
+                    <h3 class="text-xl font-bold mb-3 text-white" style="letter-spacing: -0.02em;">Гарантированные охваты</h3>
+                    <p class="text-apple-gray" style="line-height: 1.5;">
+                        <span class="text-white font-medium">Количество просмотров всегда выше гарантии.</span> Помимо органических просмотров мы закупаем дополнительные просмотры через официальную рекламу.
+                    </p>
+                </div>
+
+                <!-- Benefit 3 - Максимальное доверие -->
+                <div class="glass-card p-8 flex flex-col reveal" style="transition-delay: 200ms">
+                    <div class="w-12 h-12 rounded-full bg-apple-blue/20 flex items-center justify-center mb-4">
+                        <svg class="w-6 h-6 text-apple-blue" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"></path>
+                        </svg>
+                    </div>
+                    <h3 class="text-xl font-bold mb-3 text-white" style="letter-spacing: -0.02em;">Максимальное доверие</h3>
+                    <p class="text-apple-gray" style="line-height: 1.5;">
+                        Нативное размещение в третьем лице — <span class="text-white font-medium">вместо прямой рекламы формирует максимальное доверие к бренду.</span>
+                    </p>
+                </div>
+
+                <!-- Benefit 4 - Вызываем желание -->
+                <div class="glass-card p-8 flex flex-col reveal" style="transition-delay: 300ms">
+                    <div class="w-12 h-12 rounded-full bg-apple-blue/20 flex items-center justify-center mb-4">
+                        <svg class="w-6 h-6 text-apple-blue" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z"></path>
+                        </svg>
+                    </div>
+                    <h3 class="text-xl font-bold mb-3 text-white" style="letter-spacing: -0.02em;">Вызываем желание</h3>
+                    <p class="text-apple-gray" style="line-height: 1.5;">
+                        После просмотра у людей формируется мысль <span class="text-white font-medium">"я тоже хочу себе эту вещь"</span>. Чем больше людей увидели товар, тем больше его купят.
+                    </p>
+                </div>
+
+                <!-- Benefit 5 - Полноценная команда -->
+                <div class="glass-card p-8 flex flex-col reveal" style="transition-delay: 400ms">
+                    <div class="w-12 h-12 rounded-full bg-apple-blue/20 flex items-center justify-center mb-4">
+                        <svg class="w-6 h-6 text-apple-blue" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0zm6 3a2 2 0 11-4 0 2 2 0 014 0zM7 10a2 2 0 11-4 0 2 2 0 014 0z"></path>
+                        </svg>
+                    </div>
+                    <h3 class="text-xl font-bold mb-3 text-white" style="letter-spacing: -0.02em;">Команда профессионалов</h3>
+                    <p class="text-apple-gray" style="line-height: 1.5;">
+                        <span class="text-white font-medium">15+ специалистов:</span> сценаристы, актеры, операторы, монтажеры, дизайнеры, маркетологи.
+                    </p>
+                </div>
+
+                <!-- Benefit 6 - Идеальная интеграция -->
+                <div class="glass-card p-8 flex flex-col reveal" style="transition-delay: 500ms">
+                    <div class="w-12 h-12 rounded-full bg-apple-blue/20 flex items-center justify-center mb-4">
+                        <svg class="w-6 h-6 text-apple-blue" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"></path>
+                        </svg>
+                    </div>
+                    <h3 class="text-xl font-bold mb-3 text-white" style="letter-spacing: -0.02em;">Идеальная интеграция</h3>
+                    <p class="text-apple-gray" style="line-height: 1.5;">
+                        Показываем товар и <span class="text-white font-medium">сразу ведем в приложение для покупки.</span> Короткий путь от интереса к действию.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Formats Section -->
+    <section id="formats" class="py-32 bg-black relative">
+        <div class="max-w-7xl mx-auto px-6">
+            <div class="mb-20 text-center reveal">
+                <h2 class="text-4xl md:text-6xl font-bold mb-6 tracking-tight text-white" style="letter-spacing: -0.03em; line-height: 1.05;">Выберите формат для вашего бренда</h2>
+                <p class="text-lg text-apple-gray max-w-3xl mx-auto" style="line-height: 1.5;">
+                    Три эффективных способа показать ваш товар сотням тысяч человек
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                <!-- Format Card 1 -->
+                <div class="group relative rounded-3xl bg-[#111] border border-white/10 p-1 hover:border-apple-blue/50 transition duration-500 reveal">
+                    <div class="h-full rounded-[22px] bg-black p-8 flex flex-col relative overflow-hidden">
+                        <h3 class="text-2xl font-bold text-white mb-2" style="letter-spacing: -0.02em;">Интерактивы с раздачей подарков прохожим</h3>
+                        <p class="text-apple-gray text-sm mb-8" style="line-height: 1.5;">
+                            <span class="text-white font-medium">Высокая вовлечённость и вирусность.</span> Дарим ваш продукт прохожим, вызывая искренние эмоции. Люди видят реальные реакции.
+                        </p>
+                        
+                        <div class="mt-auto space-y-3 border-t border-white/10 pt-6">
+                            <div class="flex justify-between items-baseline mb-2">
+                                <p class="text-xs text-apple-gray">Просмотры</p>
+                                <p class="text-xs text-apple-gray">Цена</p>
+                            </div>
+                            <div class="flex justify-between items-baseline">
+                                <span class="text-sm text-white">100 000</span>
+                                <span class="text-xl font-bold text-white">350$ <span class="text-sm font-normal text-apple-gray">+ приз</span></span>
+                            </div>
+                            <div class="flex justify-between items-baseline">
+                                <span class="text-sm text-white">250 000</span>
+                                <span class="text-xl font-bold text-white">700$ <span class="text-sm font-normal text-apple-gray">+ приз</span></span>
+                            </div>
+                            <div class="flex justify-between items-baseline">
+                                <span class="text-sm text-white">500 000</span>
+                                <span class="text-xl font-bold text-white">1200$ <span class="text-sm font-normal text-apple-gray">+ приз</span></span>
+                            </div>
+                        </div>
+                        <a href="https://t.me/FIG_Delivery" target="_blank" rel="noopener noreferrer" class="block w-full mt-6 py-3 rounded-full bg-white/10 text-center text-sm font-medium hover:bg-white text-black transition-all duration-200">
+                            Выбрать
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Format Card 2 - Best Value -->
+                <div class="group relative rounded-3xl p-[2px] bg-gradient-to-br from-apple-blue via-purple-500 to-pink-500 hover:from-apple-blue hover:via-purple-600 hover:to-pink-600 transition-all duration-500 reveal shadow-[0_0_30px_rgba(41,151,255,0.3)] hover:shadow-[0_0_40px_rgba(41,151,255,0.5)]" style="transition-delay: 100ms">
+                    <div class="absolute -top-3 left-1/2 -translate-x-1/2 bg-gradient-to-r from-apple-blue to-purple-500 text-white text-[10px] font-bold px-3 py-0.5 rounded-full uppercase tracking-wide z-10 shadow-lg">ХИТ</div>
+                    <div class="h-full rounded-[20px] bg-[#0A0A0A] p-8 flex flex-col relative overflow-hidden">
+                        <h3 class="text-2xl font-bold text-white mb-2" style="letter-spacing: -0.02em;">Розыгрыш призов в TG</h3>
+                        <p class="text-apple-gray text-sm mb-8" style="line-height: 1.5;">
+                            <span class="text-white font-medium">Максимальный охват и подписчики.</span> Розыгрыш в Telegram с вашими призами. Закупаем рекламу в городских пабликах.
+                        </p>
+                        
+                        <div class="mt-auto space-y-3 border-t border-white/10 pt-6">
+                            <div class="flex justify-between items-baseline mb-2">
+                                <p class="text-xs text-apple-gray">Просмотры</p>
+                                <p class="text-xs text-apple-gray">Цена</p>
+                            </div>
+                            <div class="flex justify-between items-baseline">
+                                <span class="text-sm text-white">200 000</span>
+                                <span class="text-xl font-bold text-white">700$ <span class="text-sm font-normal text-apple-gray">+ приз от 300$</span></span>
+                            </div>
+                            <div class="flex justify-between items-baseline pt-2 border-t border-white/10">
+                                <span class="text-sm text-gradient-blue font-bold">Совместный</span>
+                                <span class="text-xl font-bold text-white">3000$ <span class="text-sm font-normal text-apple-gray">+ приз</span></span>
+                            </div>
+                            <p class="text-[10px] text-apple-gray mt-2">Ориентировочно на ваш канал подпишется 6.000-10.000 человек</p>
+                        </div>
+                        <a href="https://t.me/FIG_Delivery" target="_blank" rel="noopener noreferrer" class="block w-full mt-6 py-3 rounded-full bg-white/10 text-center text-sm font-medium hover:bg-white text-black transition-all duration-200">
+                            Выбрать
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Format Card 3 -->
+                <div class="group relative rounded-3xl bg-[#111] border border-white/10 p-1 hover:border-apple-blue/50 transition duration-500 reveal" style="transition-delay: 200ms">
+                    <div class="h-full rounded-[22px] bg-black p-8 flex flex-col relative overflow-hidden">
+                        <h3 class="text-2xl font-bold text-white mb-2" style="letter-spacing: -0.02em;">Видеоподборка от FIG</h3>
+                        <p class="text-apple-gray text-sm mb-8" style="line-height: 1.5;">
+                            <span class="text-white font-medium">Нативная реклама в естественном контексте.</span> Включаем ваш товар в видео-подборки: «Что подарить?», «Топ товаров для дома». Пользователи видят товар, когда ищут решение.
+                        </p>
+                        
+                        <div class="mt-auto space-y-3 border-t border-white/10 pt-6">
+                            <div class="flex justify-between items-baseline mb-2">
+                                <p class="text-xs text-apple-gray">Просмотры</p>
+                                <p class="text-xs text-apple-gray">Цена</p>
+                            </div>
+                            <div class="flex justify-between items-baseline">
+                                <span class="text-sm text-white">100 000</span>
+                                <span class="text-xl font-bold text-white">500$</span>
+                            </div>
+                            <div class="flex justify-between items-baseline">
+                                <span class="text-sm text-white">250 000</span>
+                                <span class="text-xl font-bold text-white">1000$</span>
+                            </div>
+                            <div class="flex justify-between items-baseline">
+                                <span class="text-sm text-white">500 000</span>
+                                <span class="text-xl font-bold text-white">1500$</span>
+                            </div>
+                            <div class="flex justify-between items-baseline pt-2 border-t border-white/10">
+                                <span class="text-sm text-white">Эксклюзив</span>
+                                <div class="text-right">
+                                    <span class="text-sm text-apple-gray block">В подборке исключительно ваши товары</span>
+                                    <span class="text-xl font-bold text-white">+1000$</span>
+                                </div>
+                            </div>
+                        </div>
+                        <a href="https://t.me/FIG_Delivery" target="_blank" rel="noopener noreferrer" class="block w-full mt-6 py-3 rounded-full bg-white/10 text-center text-sm font-medium hover:bg-white text-black transition-all duration-200">
+                            Выбрать
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Early Bird Section -->
+    <section class="py-24 bg-black border-t border-white/5 reveal">
+        <div class="max-w-4xl mx-auto px-6">
+            <div class="relative rounded-3xl overflow-hidden p-1 bg-gradient-to-r from-apple-blue via-purple-500 to-orange-500">
+                <div class="bg-black rounded-[20px] p-10 md:p-16 text-center relative overflow-hidden">
+                    <div class="absolute top-0 left-0 w-full h-full bg-[url('https://grainy-gradients.vercel.app/noise.svg')] opacity-20"></div>
+                    
+                    <div class="inline-block px-4 py-1.5 rounded-full bg-red-500/20 border border-red-500/50 text-red-400 text-xs font-bold uppercase tracking-wider mb-6 relative z-10">
+                        ⚠️ Ограниченное предложение
+                    </div>
+                    
+                    <h2 class="text-3xl md:text-5xl font-bold text-white mb-4 relative z-10 tracking-tight" style="letter-spacing: -0.03em; line-height: 1.05;">
+                        Окно возможностей.<br>
+                        <span class="text-transparent bg-clip-text bg-gradient-to-r from-blue-400 to-purple-400">Закрывается 31.12.2025</span>
+                    </h2>
+                    <p class="text-xl text-white mb-4 max-w-2xl mx-auto relative z-10 font-semibold" style="line-height: 1.5;">
+                        Скидка 50% на весь 2026 год
+                    </p>
+                    <p class="text-lg text-apple-gray mb-6 max-w-2xl mx-auto relative z-10" style="line-height: 1.5;">
+                        FIG Media только стартует. Сделайте хотя бы одну интеграцию до конца 2025 года — <span class="text-white font-semibold">получите скидку 50% на весь 2026 год.</span>
+                    </p>
+                    <p class="text-base text-white mb-8 max-w-2xl mx-auto relative z-10 font-medium" style="line-height: 1.5;">
+                        После появления кейсов новые партнеры будут работать по полной цене. <span class="text-apple-blue font-semibold">Вы получите преимущество за раннее участие.</span>
+                    </p>
+                    <a href="https://t.me/FIG_Delivery" target="_blank" rel="noopener noreferrer" class="inline-block bg-white text-black px-10 py-5 rounded-full text-lg font-bold hover:bg-gray-200 transition-all duration-300 mb-4 relative z-10 shadow-[0_0_30px_rgba(255,255,255,0.3)] hover:shadow-[0_0_40px_rgba(255,255,255,0.5)] transform hover:scale-105">
+                        Стать партнером сейчас
+                    </a>
+                    <p class="text-xs text-apple-gray relative z-10">Предложение действительно до 31 декабря 2025</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="py-32 bg-black border-t border-white/10">
+        <div class="max-w-xl mx-auto px-6 text-center">
+            <h2 class="text-4xl md:text-5xl font-bold mb-6 text-white reveal tracking-tight" style="letter-spacing: -0.03em; line-height: 1.05;">Готовы показать свой товар сотням тысяч человек?</h2>
+            <p class="text-lg text-apple-gray mb-10 reveal" style="line-height: 1.5;">
+                Напишите в Telegram. Обсудим формат и начнем работу.
+            </p>
+            
+            <a href="https://t.me/FIG_Delivery" 
+               target="_blank"
+               rel="noopener noreferrer"
+               class="inline-block bg-white text-black font-bold text-lg px-12 py-5 rounded-full hover:bg-gray-200 transition-all duration-200 transform hover:scale-[1.02] shadow-[0_0_40px_-10px_rgba(255,255,255,0.3)] reveal"
+               style="line-height: 1.5;">
+                Написать в Telegram
+            </a>
+            <p class="text-sm text-apple-gray mt-6 reveal">
+                Ответим в течение часа. Все вопросы обсудим лично.
+            </p>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="py-8 text-center text-apple-gray text-xs border-t border-white/5 bg-black">
+        <div class="max-w-7xl mx-auto px-6">
+            <div>
+                <span class="text-lg font-bold text-white">FIG Media</span>
+                <p class="text-xs text-apple-gray mt-2">© 2025 FIG Delivery. Все права защищены.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Scroll Reveal Script -->
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            const reveals = document.querySelectorAll('.reveal');
+            
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach((entry) => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('active');
+                    }
+                });
+            }, {
+                threshold: 0.1,
+                rootMargin: '0px 0px -50px 0px'
+            });
+
+            reveals.forEach((element) => {
+                observer.observe(element);
+            });
+        });
+    </script>
+</body>
+</html>
+
